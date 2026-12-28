@@ -399,7 +399,7 @@ def load_model(model_path_suffix: str, model_type: str) -> PredictionFN:
   elif model_type == "valid":
     init, apply = hk.transform_with_state(valid_model_forward)
   else:
-    raise ValueError("Unsupported model type {model_type}.")
+    raise ValueError(f"Unsupported model type {model_type}.")
 
   key = jax.random.PRNGKey(0)
   feats = (jnp.zeros([1, 1, 8],
